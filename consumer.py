@@ -35,9 +35,12 @@ class Consumer:
         - Pass it to the process() function.
         """
         while True:
-            print(self.q.get())
-            self.process(self.q.get())
-
+           # print(self.q.get())
+            #self.process(self.q.get())
+#now I want to only get one event : amount from the queue and process it
+            line = self.q.get()  
+            print(f"Consumed: {line}")
+            self.process(line)
 
     def process(self, event):
         """
@@ -47,9 +50,14 @@ class Consumer:
         - Implement optional filtering conditions.
         - Update any state (example: running total).
         """
-        event=self.q.get()
-        self.time.sleep(0.5)
-        amount=float(event[amount])
+        time.sleep(0.5)
+        fields = event.split(',')
+        if fields[2] == 'amount':
+            return
+        amount = float(fields[2]) 
+        self.running_total += amount
+        print(f"Running total: {self.running_total}")
+
         
    
 

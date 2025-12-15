@@ -39,7 +39,7 @@ class CSVProducer:
         """
         with open(self.csv_path, mode='r') as file:
             for line in file :
-                print(line.strip())
+                #print(line.strip())
                 self.q.put(line.strip())
                 time.sleep(self.delay)
 
