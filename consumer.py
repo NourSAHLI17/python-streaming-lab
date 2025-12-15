@@ -21,6 +21,8 @@ class Consumer:
         - Initialize any state variables you may want later,
           e.g. a running total for stateful computations.
         """
+        self.q = q
+        self.running_total = 0.0  
         
 
     def start(self):
@@ -32,7 +34,10 @@ class Consumer:
         - Print the event received.
         - Pass it to the process() function.
         """
-    
+        while True:
+            print(self.q.get())
+            self.process(self.q.get())
+
 
     def process(self, event):
         """
@@ -42,6 +47,10 @@ class Consumer:
         - Implement optional filtering conditions.
         - Update any state (example: running total).
         """
+        event=self.q.get()
+        self.time.sleep(0.5)
+        amount=float(event[amount])
+        
    
 
 # Debugging test
@@ -55,3 +64,9 @@ if __name__ == "__main__":
     q = Queue()
     consumer = Consumer(q)
     consumer.start()
+#fichier producer "
+# consumer=waits for queue to be filled (nd since consumer if emty so its going to wait so to test it we should fill the queue first)
+# pipleine.py : fichier that gathers both files (work in parallel) using threading
+# we can add : aggreagation , calcule (like manipluating timings, sums, averages), it invloves theb data that is entering queue ,we can manipulate 
+# 
+# "

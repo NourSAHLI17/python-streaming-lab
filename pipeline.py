@@ -24,6 +24,18 @@ def main():
         python pipeline.py
     and observe live streaming behavior.
     """
+    q=Queue()
+
+    producer=CSVProducer(csv_path='transactions.csv', q=q)
+    consumer=Consumer(q)
+    producer_thread = threading.Thread(target=producer.start)
+    consumer_thread = threading.Thread(target=consumer.start)
+    producer_thread.start()
+    consumer_thread.start()
+
+
+
+
 
 
 if __name__ == "__main__":

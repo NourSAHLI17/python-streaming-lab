@@ -21,6 +21,9 @@ class CSVProducer:
 
        TODO : Implement the __init__ method to initialize the producer.
        """
+        self.csv_path = csv_path
+        self.q = q
+        self.delay = delay
     def start(self):
         """
         This method should:
@@ -34,6 +37,14 @@ class CSVProducer:
         - Implement the streaming behavior.
         - Optional: Add random jitter to simulate irregular network delays.
         """
+        with open(self.csv_path, mode='r') as file:
+            for line in file :
+                print(line.strip())
+                self.q.put(line.strip())
+                time.sleep(self.delay)
+
+
+
       
 
 
